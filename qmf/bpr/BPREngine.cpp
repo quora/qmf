@@ -53,12 +53,12 @@ size_t BPREngine::nitems() const {
 }
 
 void BPREngine::saveUserFactors(const std::string& fileName) const {
-  CHECK(userFactors_) << "user factors wasn't initialized";
+  CHECK(userFactors_) << "user factors weren't initialized";
   saveFactors(*userFactors_, userIndex_, fileName);
 }
 
 void BPREngine::saveItemFactors(const std::string& fileName) const {
-  CHECK(itemFactors_) << "item factors wasn't initialized";
+  CHECK(itemFactors_) << "item factors weren't initialized";
   saveFactors(*itemFactors_, itemIndex_, fileName);
 }
 
@@ -106,7 +106,7 @@ void BPREngine::init(const std::vector<DatasetElem>& dataset) {
 
 void BPREngine::initTest(const std::vector<DatasetElem>& testDataset) {
   CHECK(testEvalSet_.empty())
-    << "engine was already initialzied with test data";
+    << "engine was already initialized with test data";
   // populate item map
   std::vector<std::pair<size_t, size_t>> validElems;
   validElems.reserve(testDataset.size());

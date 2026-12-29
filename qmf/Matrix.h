@@ -75,7 +75,7 @@ class Matrix {
 };
 
 // solves a system of linear equations, A * x = b.
-// matrix A should symmetric and vector b should have the same number of rows as A.
+// matrix A should be symmetric and vector b should have the same number of rows as A.
 Vector linearSymmetricSolve(Matrix A, Vector b);
 
 }

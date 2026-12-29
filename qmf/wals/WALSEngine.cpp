@@ -96,12 +96,12 @@ void WALSEngine::evaluate(const size_t epoch) {
 }
 
 void WALSEngine::saveUserFactors(const std::string& fileName) const {
-  CHECK(userFactors_) << "user factors wasn't initialized";
+  CHECK(userFactors_) << "user factors weren't initialized";
   saveFactors(*userFactors_, userIndex_, fileName);
 }
 
 void WALSEngine::saveItemFactors(const std::string& fileName) const {
-  CHECK(itemFactors_) << "item factors wasn't initialized";
+  CHECK(itemFactors_) << "item factors weren't initialized";
   saveFactors(*itemFactors_, itemIndex_, fileName);
 }
 

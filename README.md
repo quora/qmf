@@ -20,7 +20,7 @@ QMF requires gcc 5.0+, as it uses the C++14 standard, and CMake version 2.8+. It
 
 ### Ubuntu
 
-To install libraries dependencies:
+To install library dependencies:
 ```
 sudo apt-get install libgoogle-glog-dev libgflags-dev liblapack-dev
 ```
@@ -82,7 +82,7 @@ where the bias term will only be present for BPR item factors when the `--use_bi
 
 In order to compute test ranking metrics (averaged per-user), you can add the following parameters to either binary:
 * `--test_avg_metrics=<metric1[,metric2,...]>` specifies the metrics, which include `auc` (area under the ROC curve), `ap` (average precision), `p@k` (e.g. `p@10` for precision at 10), `r@k` (recall at k)
-* `--num_test_users=<nusers>` specifies the number of users to consider when computing test metrics (by default 0 = all users). Computing these metrics requires computing predicted scores for all items and test users, which can be slow as the number of user gets big. The users are picked uniformely at random with a fixed seed (which can be specified with `--eval_seed`)
+* `--num_test_users=<nusers>` specifies the number of users to consider when computing test metrics (by default 0 = all users). Computing these metrics requires computing predicted scores for all items and test users, which can be slow as the number of users gets big. The users are picked uniformly at random with a fixed seed (which can be specified with `--eval_seed`)
 * `--test_always` will compute these metrics after each epoch (by default they're computed only after the last epoch)
 
 In the case of BPR, a set of (user, positive item, negative item) triplets is sampled during initialization for both training and test sets (with a fixed seed, or as given by `--eval_seed`), and is used to compute an estimate of the loss after each epoch. This has no effect on training or on the computation of ranking metrics.

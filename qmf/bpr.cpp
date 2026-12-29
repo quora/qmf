@@ -33,7 +33,7 @@ DEFINE_double(user_lambda, 0.025, "regularization on user factors");
 DEFINE_double(item_lambda, 0.0025, "regularization on item factors");
 DEFINE_double(decay_rate, 0.9, "decay rate on learning rate");
 DEFINE_bool(use_biases, false, "use bias term");
-DEFINE_double(init_distribution_bound, 0.01, "init distirbution bound");
+DEFINE_double(init_distribution_bound, 0.01, "init distribution bound");
 DEFINE_uint64(num_negative_samples, 3, "number of negative items to sample for each positive item");
 DEFINE_uint64(num_hogwild_threads, 1, "number of parallel threads for hogwild");
 DEFINE_bool(shuffle_training_set, true, "shuffle training set after each epoch");
