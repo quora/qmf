@@ -27,7 +27,7 @@ DEFINE_uint64(nepochs, 10, "number of epochs for ALS");
 DEFINE_uint64(nfactors, 30, "dimension of learned factors");
 DEFINE_double(regularization_lambda, 0.05, "regularization param");
 DEFINE_double(confidence_weight, 40, "confidence weight");
-DEFINE_double(init_distribution_bound, 0.01, "init distirbution bound");
+DEFINE_double(init_distribution_bound, 0.01, "init distribution bound");
 
 // settings
 DEFINE_int32(nthreads, 16, "number of threads for parallel execution");

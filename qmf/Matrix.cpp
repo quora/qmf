@@ -79,11 +79,11 @@ Matrix Matrix::operator+(const Matrix& X) const {
 }
 
 Vector linearSymmetricSolve(Matrix A, Vector b) {
-  CHECK_EQ(A.nrows(), A.ncols()) << "A should be squared";
+  CHECK_EQ(A.nrows(), A.ncols()) << "A should be square";
   CHECK_EQ(A.nrows(), b.size()) << "b should have the same number of rows as A";
   int n = static_cast<int>(A.nrows());
   int bncols = 1;
-  // dgesv_ assumes a columnar order
+  // dsysv_ assumes a columnar order
   A = A.transpose();
   std::vector<int> pivot(n);
   std::vector<Double> work(n);
@@ -91,7 +91,7 @@ Vector linearSymmetricSolve(Matrix A, Vector b) {
   const char* uplo = "Upper";
   detail::dsysv_(const_cast<char*>(uplo), &n, &bncols, A.data(), &n, &pivot[0],
                  b.data(), &n, &work[0], &n, &result);
-  CHECK_EQ(result, 0) << "dgesv failed, code " << result;
+  CHECK_EQ(result, 0) << "dsysv failed, code " << result;
   return b;
 }
 }
